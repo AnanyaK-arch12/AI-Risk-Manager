@@ -1,4 +1,3 @@
-
 import streamlit as st
 import pandas as pd
 import joblib
@@ -387,11 +386,6 @@ analyze_button = st.button(
 # ============================================================
 
 if analyze_button:
-
-    # --------------------------------------------------------
-    # IMPORTANT:
-    # Double brackets keep this as a DataFrame.
-    # --------------------------------------------------------
 
     transaction = df.iloc[
         [transaction_index]
@@ -1046,53 +1040,81 @@ very_high_percentage = (
     very_high_count / total_transactions
 ) * 100
 
+
 # ============================================================
 # RISK CARDS
 # ============================================================
 
-st.subheader("Risk Categories")
+st.subheader(
+    "Risk Categories"
+)
 
 col1, col2, col3, col4 = st.columns(4)
 
+
 with col1:
-    st.markdown("### 🟢 LOW")
+
+    st.markdown(
+        "### 🟢 LOW"
+    )
+
     st.metric(
         "Transactions",
         f"{low_count:,}"
     )
+
     st.caption(
         f"{low_percentage:.2f}% of all transactions"
     )
 
+
 with col2:
-    st.markdown("### 🟡 MEDIUM")
+
+    st.markdown(
+        "### 🟡 MEDIUM"
+    )
+
     st.metric(
         "Transactions",
         f"{medium_count:,}"
     )
+
     st.caption(
         f"{medium_percentage:.2f}% of all transactions"
     )
 
+
 with col3:
-    st.markdown("### 🟠 HIGH")
+
+    st.markdown(
+        "### 🟠 HIGH"
+    )
+
     st.metric(
         "Transactions",
         f"{high_count:,}"
     )
+
     st.caption(
         f"{high_percentage:.2f}% of all transactions"
     )
 
+
 with col4:
-    st.markdown("### 🔴 VERY HIGH")
+
+    st.markdown(
+        "### 🔴 VERY HIGH"
+    )
+
     st.metric(
         "Transactions",
         f"{very_high_count:,}"
     )
+
     st.caption(
         f"{very_high_percentage:.2f}% of all transactions"
     )
+
 
 # ============================================================
 # RISK DISTRIBUTION TABLE
@@ -1142,11 +1164,15 @@ st.dataframe(
     hide_index=True
 )
 
+
 # ============================================================
 # RISK LEVEL COMPARISON
 # ============================================================
 
-st.subheader("Risk Level Comparison")
+st.subheader(
+    "Risk Level Comparison"
+)
+
 
 risk_chart_df = pd.DataFrame(
     {
@@ -1156,6 +1182,7 @@ risk_chart_df = pd.DataFrame(
             "HIGH",
             "VERY HIGH"
         ],
+
         "Transactions": [
             low_count,
             medium_count,
@@ -1165,10 +1192,15 @@ risk_chart_df = pd.DataFrame(
     }
 )
 
+
 st.bar_chart(
-    risk_chart_df.set_index("Risk Level"),
+    risk_chart_df.set_index(
+        "Risk Level"
+    ),
     use_container_width=True
 )
+
+
 # ============================================================
 # MODEL PERFORMANCE
 # ============================================================
@@ -1330,6 +1362,8 @@ if confusion_data is not None:
             "True Positives",
             f"{true_positive:,}"
         )
+
+
     # ========================================================
     # ILLUSTRATIVE FALSE-POSITIVE COST
     # ========================================================
@@ -1338,19 +1372,24 @@ if confusion_data is not None:
         "💰 False-Positive Cost Analysis"
     )
 
+
     st.caption(
         "Illustrative estimate for operational impact. "
         "This is not an actual Razorpay cost."
     )
 
+
     cost_per_false_positive = 100
+
 
     estimated_false_positive_cost = (
         false_positive
         * cost_per_false_positive
     )
 
+
     col1, col2 = st.columns(2)
+
 
     with col1:
 
@@ -1359,12 +1398,23 @@ if confusion_data is not None:
             f"{false_positive:,}"
         )
 
+
     with col2:
 
         st.metric(
             "Estimated Cost",
             f"₹{estimated_false_positive_cost:,}"
         )
+
+
+    st.info(
+        f"Assumption: ₹{cost_per_false_positive} "
+        f"per false positive. "
+        f"With {false_positive:,} false positives, "
+        f"the illustrative cost is "
+        f"₹{estimated_false_positive_cost:,}."
+    )
+
 else:
 
     st.warning(
@@ -1424,7 +1474,8 @@ top_10 = top_risk_df.head(
 
 
 top_10["Fraud Probability"] = (
-    top_10["Fraud Probability"] * 100
+    top_10["Fraud Probability"]
+    * 100
 ).round(2)
 
 
@@ -1630,6 +1681,7 @@ with result_col2:
         ).sum()
     )
 
+
     st.metric(
         "Actual Fraud",
         f"{fraud_matches:,}"
@@ -1725,7 +1777,6 @@ if len(explorer_df) > 0:
         use_container_width=True,
         hide_index=True
     )
-
 
 else:
 
@@ -2165,13 +2216,6 @@ with st.expander(
     )
 
 
-# ============================================================
-# FOOTER
-# ============================================================
-
-st.divider()
-
-
 st.markdown(
     """
     <div class="footer">
@@ -2184,7 +2228,7 @@ st.markdown(
 
         <br><br>
 
-        Machine-learning prototype for educational
+        Machine-learning prototype for fraud risk assessment
         and portfolio use.
 
     </div>
