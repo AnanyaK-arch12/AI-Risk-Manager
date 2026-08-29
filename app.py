@@ -377,10 +377,9 @@ transaction_index = st.number_input(
     "Enter Transaction Index",
     min_value=0,
     max_value=len(df) - 1,
-    value=6108,
+    value=0,
     step=1
 )
-
 
 analyze_button = st.button(
     "🔎 Analyze Transaction",
