@@ -108,7 +108,6 @@ st.markdown(
     unsafe_allow_html=True
 )
 
-
 # ============================================================
 # LOAD DATASET
 # ============================================================
@@ -116,18 +115,14 @@ st.markdown(
 @st.cache_data
 def load_dataset():
 
-    # Use the full dataset when running locally.
-    full_dataset_path = "data/ieee_cis/creditcard.csv"
+    # Hugging Face dataset containing the full 284,807 transactions
+    dataset_url = (
+        "https://huggingface.co/datasets/"
+        "ananyak2006/ai-risk-manager-data/resolve/main/"
+        "creditcard.csv"
+    )
 
-    # Use the smaller deployment dataset on Streamlit Cloud.
-    sample_dataset_path = "data/sample_transactions.csv"
-
-    try:
-        return pd.read_csv(full_dataset_path)
-
-    except FileNotFoundError:
-        return pd.read_csv(sample_dataset_path)
-
+    return pd.read_csv(dataset_url)
 
 try:
 
