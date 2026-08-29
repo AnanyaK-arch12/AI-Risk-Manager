@@ -28,4 +28,5 @@ Thumbs.db
 *.tmp
 *.temp
 
-data/
+data/*
+!data/sample_transactions.csv

@@ -116,9 +116,17 @@ st.markdown(
 @st.cache_data
 def load_dataset():
 
-    return pd.read_csv(
-        "data/ieee_cis/creditcard.csv"
-    )
+    # Use the full dataset when running locally.
+    full_dataset_path = "data/ieee_cis/creditcard.csv"
+
+    # Use the smaller deployment dataset on Streamlit Cloud.
+    sample_dataset_path = "data/sample_transactions.csv"
+
+    try:
+        return pd.read_csv(full_dataset_path)
+
+    except FileNotFoundError:
+        return pd.read_csv(sample_dataset_path)
 
 
 try:
