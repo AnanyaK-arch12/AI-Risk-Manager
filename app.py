@@ -111,18 +111,12 @@ st.markdown(
 # ============================================================
 # LOAD DATASET
 # ============================================================
-
 @st.cache_data
 def load_dataset():
 
-    # Hugging Face dataset containing the full 284,807 transactions
-    dataset_url = (
-        "https://huggingface.co/datasets/"
-        "ananyak2006/ai-risk-manager-data/resolve/main/"
-        "creditcard.csv"
-    )
+    local_path = "data/ieee_cis/creditcard.csv"
 
-    return pd.read_csv(dataset_url)
+    return pd.read_csv(local_path)
 
 try:
 
